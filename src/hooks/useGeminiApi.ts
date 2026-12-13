@@ -27,7 +27,7 @@ const useGeminiApi = () => {
     try {
       const ai = new GoogleGenAI({ apiKey: apiKey.trim() });
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-pro",
+        model: "gemini-3.8-flash",
         contents: `Em uma frase, explique o significado do nome ${normalizedName} e o que ele representa.`,
       });
       const result = response.text?.trim() ?? "";
