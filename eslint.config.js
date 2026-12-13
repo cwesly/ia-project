@@ -19,10 +19,24 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      "@typescript-eslint/no-unused-expressions": [
+        "error",
+        { allowShortCircuit: false, allowTernary: false },
+      ],
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
+    },
+  },
+  {
+    ...js.configs.recommended,
+    files: ['server/**/*.mjs', 'api/**/*.mjs'],
+    languageOptions: {
+      ...js.configs.recommended.languageOptions,
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: globals.node,
     },
   },
 )
