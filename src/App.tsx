@@ -40,7 +40,7 @@ function App() {
   };
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#f8f7f4] text-slate-900">
+    <div className="relative isolate min-h-svh overflow-hidden bg-[#f8f7f4] text-slate-900">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -50,8 +50,8 @@ function App() {
         <div className="absolute bottom-[-18rem] left-1/3 h-[30rem] w-[30rem] rounded-full bg-rose-100/60 blur-3xl" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1440px] flex-col px-5 sm:px-8 lg:px-12">
-        <header className="flex flex-col gap-6 py-6 lg:flex-row lg:items-start lg:justify-between lg:py-8">
+      <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-[1440px] flex-col px-5 sm:px-8 lg:px-12">
+        <header className="app-header flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between lg:py-5">
           <a
             className="group flex w-fit items-center gap-3"
             href="/"
@@ -182,9 +182,9 @@ function App() {
           </section>
         </header>
 
-        <main className="flex flex-1 items-center justify-center py-16 sm:py-20 lg:min-h-[590px] lg:py-24">
+        <main className="app-main flex flex-1 items-center justify-center py-8 sm:py-10 lg:py-12">
           <div className="w-full max-w-4xl text-center">
-            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-violet-200/80 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 shadow-sm shadow-violet-900/[0.03]">
+            <div className="app-hero-badge mx-auto inline-flex items-center gap-2 rounded-full border border-violet-200/80 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-violet-700 shadow-sm shadow-violet-900/[0.03]">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 20 20"
@@ -197,22 +197,22 @@ function App() {
               Um nome pode contar muito
             </div>
 
-            <h1 className="mx-auto mt-7 max-w-4xl font-serif text-5xl font-medium leading-[1.08] tracking-[-0.045em] text-slate-900 sm:text-6xl md:text-7xl">
+            <h1 className="app-hero-title mx-auto mt-5 max-w-4xl font-serif text-4xl font-medium leading-[1.08] tracking-[-0.045em] text-slate-900 sm:text-5xl md:text-6xl">
               Descubra a história
               <span className="block bg-gradient-to-r from-violet-700 via-fuchsia-700 to-rose-600 bg-clip-text pb-2 text-transparent">
                 por trás de um nome.
               </span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+            <p className="app-hero-copy mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               Explore significados, origens e simbolismos. Talvez você encontre
               algo novo até no nome que já conhece.
             </p>
 
-            <div className="mx-auto mt-10 w-full max-w-2xl">
+            <div className="app-search mx-auto mt-6 w-full max-w-2xl">
               <Input apiKey={apiKey} apiKeyConfigured={apiKeyConfigured} />
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium uppercase tracking-[0.13em] text-slate-400">
+            <div className="app-features mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium uppercase tracking-[0.13em] text-slate-400">
               <span>Origens</span>
               <span aria-hidden="true" className="size-1 rounded-full bg-violet-300" />
               <span>Significados</span>
@@ -222,7 +222,7 @@ function App() {
           </div>
         </main>
 
-        <footer className="flex flex-col items-center justify-between gap-3 border-t border-slate-200/70 py-5 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
+        <footer className="app-footer flex flex-col items-center justify-between gap-2 border-t border-slate-200/70 py-3 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
           <span>
             Feito para descobrir as pequenas histórias que nos acompanham.
           </span>

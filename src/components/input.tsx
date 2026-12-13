@@ -84,7 +84,7 @@ const Input = ({ apiKey, apiKeyConfigured }: InputProps) => {
         </Button>
       </form>
 
-      <div className="mt-5 min-h-7" aria-live="polite" aria-busy={loading}>
+      <div className="mt-3" aria-live="polite" aria-busy={loading}>
         {loading && (
           <p className="inline-flex items-center gap-2 text-sm font-medium text-violet-700">
             <span className="size-4 animate-spin rounded-full border-2 border-violet-200 border-t-violet-700" />
@@ -122,7 +122,7 @@ const Input = ({ apiKey, apiKeyConfigured }: InputProps) => {
       </div>
 
       {meaning && (
-        <article className="mt-5 rounded-3xl border border-violet-100 bg-white/85 p-6 text-left shadow-[0_24px_70px_-35px_rgba(54,36,99,0.3)] backdrop-blur sm:p-8">
+        <article className="mt-3 rounded-3xl border border-violet-100 bg-white/85 p-4 text-left shadow-[0_24px_70px_-35px_rgba(54,36,99,0.3)] backdrop-blur sm:p-6">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-violet-700">
             <svg
               aria-hidden="true"
@@ -134,10 +134,10 @@ const Input = ({ apiKey, apiKeyConfigured }: InputProps) => {
             </svg>
             Significado
           </div>
-          <p className="mt-4 text-lg leading-8 text-slate-700 sm:text-xl sm:leading-9">
+          <p className="mt-2 text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">
             {meaning}
           </p>
-          <p className="mt-5 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-400">
+          <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-400">
             Conteúdo gerado por inteligência artificial. As origens e
             interpretações podem variar conforme a cultura.
           </p>
