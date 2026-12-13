@@ -92,8 +92,8 @@ const Input = ({ apiKey, apiKeyConfigured }: InputProps) => {
           </p>
         )}
         {error && (
-          <p
-            className="mx-auto inline-flex max-w-xl items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-left text-sm text-rose-700"
+          <div
+            className="mx-auto flex w-full max-w-xl items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-left text-sm leading-5 text-rose-700"
             role="alert"
           >
             <svg
@@ -116,8 +116,10 @@ const Input = ({ apiKey, apiKeyConfigured }: InputProps) => {
                 strokeWidth="1.7"
               />
             </svg>
-            {error}
-          </p>
+            <p className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
+              {error}
+            </p>
+          </div>
         )}
       </div>
 

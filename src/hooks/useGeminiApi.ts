@@ -1,6 +1,20 @@
 import { useCallback, useRef, useState } from "react";
 import { GoogleGenAI } from "@google/genai";
 
+function getErrorMessage(error: unknown): string {
+  const message = error instanceof Error ? error.message : "";
+
+  if (/API_KEY_INVALID|API key not valid/i.test(message)) {
+    return "A chave Gemini foi rejeitada. Confira se copiou a chave correta do Google AI Studio e tente novamente.";
+  }
+
+  if (message === "A API não retornou um significado.") {
+    return message;
+  }
+
+  return "Não foi possível consultar o Gemini. Confira sua chave e tente novamente.";
+}
+
 const useGeminiApi = () => {
   const [meaning, setMeaning] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -41,11 +55,7 @@ const useGeminiApi = () => {
       }
     } catch (error: unknown) {
       if (requestId === latestRequest.current) {
-        setError(
-          error instanceof Error
-            ? error.message
-            : "Não foi possível consultar o Gemini. Verifique a chave e tente novamente.",
-        );
+        setError(getErrorMessage(error));
       }
     } finally {
       if (requestId === latestRequest.current) {
