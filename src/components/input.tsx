@@ -3,16 +3,17 @@ import useGeminiApi from "../hooks/useGeminiApi";
 import Button from "./Button";
 
 interface InputProps {
+  apiKey: string;
   apiKeyConfigured: boolean;
 }
 
-const Input = ({ apiKeyConfigured }: InputProps) => {
+const Input = ({ apiKey, apiKeyConfigured }: InputProps) => {
   const [name, setName] = useState("");
   const { meaning, loading, error, search } = useGeminiApi();
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    void search(name);
+    void search(apiKey, name);
   };
 
   return (

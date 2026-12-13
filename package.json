@@ -10,9 +10,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "test": "node --test server/api.test.mjs server/session-store.test.mjs",
-    "start": "node server/index.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@google/genai": "^1.19.0",

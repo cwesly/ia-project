@@ -1,128 +1,41 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Button from "./components/Button";
 import Input from "./components/input";
 import "./style.css";
 
-function isSessionResponse(
-  value: unknown,
-): value is { configured: boolean } {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    "configured" in value &&
-    typeof value.configured === "boolean"
-  );
-}
-
 function App() {
   const apiKeyInputRef = useRef<HTMLInputElement>(null);
+  const [apiKey, setApiKey] = useState("");
   const [apiKeyConfigured, setApiKeyConfigured] = useState(false);
-  const [sessionLoaded, setSessionLoaded] = useState(false);
-  const [keyMessage, setKeyMessage] = useState("Verificando a sessão...");
+  const [keyMessage, setKeyMessage] = useState("Cole sua chave para começar.");
   const [keyMessageIsError, setKeyMessageIsError] = useState(false);
-  const [savingKey, setSavingKey] = useState(false);
-  const [clearingKey, setClearingKey] = useState(false);
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    const checkSession = async () => {
-      try {
-        const response = await fetch("/api/session", {
-          credentials: "same-origin",
-          signal: controller.signal,
-        });
-        const payload: unknown = await response.json();
-
-        if (!response.ok || !isSessionResponse(payload)) {
-          throw new Error("Falha ao verificar a sessão.");
-        }
-
-        setApiKeyConfigured(payload.configured);
-        setKeyMessage(
-          payload.configured
-            ? "Chave ativa nesta sessão do servidor."
-            : "Configure uma chave para começar.",
-        );
-      } catch {
-        if (!controller.signal.aborted) {
-          setKeyMessage("Não foi possível verificar a sessão.");
-          setKeyMessageIsError(true);
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setSessionLoaded(true);
-        }
-      }
-    };
-
-    void checkSession();
-    return () => controller.abort();
-  }, []);
-
-  const handleSaveKey = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSaveKey = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    let apiKey = apiKeyInputRef.current?.value.trim() ?? "";
+    const enteredApiKey = apiKeyInputRef.current?.value.trim() ?? "";
 
-    if (!apiKey) {
+    if (!enteredApiKey) {
       setKeyMessage("Informe uma chave de API.");
       setKeyMessageIsError(true);
       return;
     }
 
-    setSavingKey(true);
+    setApiKey(enteredApiKey);
+    setApiKeyConfigured(true);
     setKeyMessageIsError(false);
-
-    try {
-      const response = await fetch("/api/session/key", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ apiKey }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Não foi possível configurar a chave nesta sessão.");
-      }
-
-      setApiKeyConfigured(true);
-      setKeyMessage("Chave configurada nesta sessão do servidor.");
-    } catch {
-      setKeyMessage("Não foi possível configurar a chave nesta sessão.");
-      setKeyMessageIsError(true);
-    } finally {
-      apiKey = "";
-      if (apiKeyInputRef.current) {
-        apiKeyInputRef.current.value = "";
-      }
-      setSavingKey(false);
+    setKeyMessage("Chave ativa nesta aba até você recarregar a página.");
+    if (apiKeyInputRef.current) {
+      apiKeyInputRef.current.value = "";
     }
   };
 
-  const handleClearKey = async () => {
-    setClearingKey(true);
+  const handleClearKey = () => {
+    setApiKey("");
+    setApiKeyConfigured(false);
+    setKeyMessage("Chave removida desta aba.");
     setKeyMessageIsError(false);
-
-    try {
-      const response = await fetch("/api/session", {
-        method: "DELETE",
-        credentials: "same-origin",
-      });
-
-      if (!response.ok) {
-        throw new Error("Não foi possível encerrar a sessão.");
-      }
-
-      setApiKeyConfigured(false);
-      setKeyMessage("Chave removida desta sessão.");
-    } catch {
-      setKeyMessage("Não foi possível remover a chave desta sessão.");
-      setKeyMessageIsError(true);
-    } finally {
-      setClearingKey(false);
-      if (apiKeyInputRef.current) {
-        apiKeyInputRef.current.value = "";
-      }
+    if (apiKeyInputRef.current) {
+      apiKeyInputRef.current.value = "";
     }
   };
 
@@ -240,15 +153,13 @@ function App() {
                 placeholder={
                   apiKeyConfigured ? "Substituir chave..." : "Cole sua chave aqui"
                 }
-                disabled={!sessionLoaded || savingKey || clearingKey}
                 required
               />
               <Button
                 type="submit"
-                disabled={!sessionLoaded || savingKey || clearingKey}
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-violet-600/20 transition hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-200 disabled:cursor-wait disabled:opacity-60"
               >
-                {savingKey ? "Salvando..." : "Usar chave"}
+                Usar chave
               </Button>
             </form>
 
@@ -256,17 +167,16 @@ function App() {
               id="api-key-note"
               className="mt-3 text-xs leading-relaxed text-slate-500"
             >
-              Protegida pela sessão do servidor e removida após 30 min sem atividade.
+              A chave fica na memória desta aba e é enviada diretamente ao Gemini. Ela será esquecida ao recarregar a página.
             </p>
 
             {apiKeyConfigured && (
               <button
                 type="button"
                 onClick={handleClearKey}
-                disabled={savingKey || clearingKey}
                 className="mt-2 text-xs font-semibold text-slate-500 underline decoration-slate-300 underline-offset-4 transition hover:text-rose-600 hover:decoration-rose-300 disabled:cursor-wait disabled:opacity-60"
               >
-                {clearingKey ? "Encerrando sessão..." : "Limpar chave da sessão"}
+                Limpar chave
               </button>
             )}
           </section>
@@ -299,7 +209,7 @@ function App() {
             </p>
 
             <div className="mx-auto mt-10 w-full max-w-2xl">
-              <Input apiKeyConfigured={apiKeyConfigured} />
+              <Input apiKey={apiKey} apiKeyConfigured={apiKeyConfigured} />
             </div>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium uppercase tracking-[0.13em] text-slate-400">
@@ -337,7 +247,7 @@ function App() {
                 strokeWidth="1.4"
               />
             </svg>
-            Chave protegida por sessão
+            Chave mantida nesta aba
           </span>
         </footer>
       </div>
